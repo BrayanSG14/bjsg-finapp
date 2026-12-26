@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MisFinanzas"
+rootProject.name = "BJSG-Finapp"
 include(":app")

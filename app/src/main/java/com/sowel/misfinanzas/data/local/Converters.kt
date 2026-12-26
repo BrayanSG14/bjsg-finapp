@@ -1,6 +1,13 @@
 package com.sowel.misfinanzas.data.local
 
 import androidx.room.TypeConverter
+import com.sowel.misfinanzas.data.local.entity.AccountType
+import com.sowel.misfinanzas.data.local.entity.CategoryType
+import com.sowel.misfinanzas.data.local.entity.MovementType
+import com.sowel.misfinanzas.data.local.entity.OnlinePlatform
+import com.sowel.misfinanzas.data.local.entity.PlanType
+import com.sowel.misfinanzas.data.local.entity.Recurrence
+import com.sowel.misfinanzas.data.local.entity.WorkspaceType
 
 class Converters {
     @TypeConverter
@@ -27,4 +34,14 @@ class Converters {
     fun fromOnlinePlatform(value: OnlinePlatform?): String? = value?.name
     @TypeConverter
     fun toOnlinePlatform(value: String?): OnlinePlatform? = value?.let { OnlinePlatform.valueOf(it) }
+
+    @TypeConverter
+    fun fromPlanType(value: PlanType): String = value.name
+    @TypeConverter
+    fun toPlanType(value: String): PlanType = PlanType.valueOf(value)
+
+    @TypeConverter
+    fun fromRecurrence(value: Recurrence): String = value.name
+    @TypeConverter
+    fun toRecurrence(value: String): Recurrence = Recurrence.valueOf(value)
 }

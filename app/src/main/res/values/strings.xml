@@ -1,3 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La app solo existe en español: este es el único archivo de textos. -->
 <resources>
-    <string name="app_name">MisFinanzas</string>
+    <string name="app_name">Finanzapp</string>
+    <string name="app_title">Finanzapp</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_accept">Aceptar</string>
+    <string name="action_archive">Archivar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_replace">Reemplazar</string>
+    <string name="action_save_changes">Guardar cambios</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="action_show">Mostrar</string>
+    <string name="action_hide">Ocultar</string>
+    <string name="action_understood">Entendido</string>
+
+    <!-- Navegación -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_accounts">Cuentas</string>
+    <string name="nav_movements">Movimientos</string>
+    <string name="nav_plans">Pagos</string>
+    <string name="nav_analysis">Análisis</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Conceptos que se repiten -->
+    <string name="income">Ingresos</string>
+    <string name="expenses">Gastos</string>
+    <string name="type_income">Ingreso</string>
+    <string name="type_expense">Gasto</string>
+    <string name="type_to_receive">Por recibir</string>
+    <string name="type_transfer">Entre cuentas</string>
+    <string name="type_card_payment">Pago de tarjeta</string>
+    <string name="type_adjustment">Corrección de saldo</string>
+    <string name="no_category">Sin categoría</string>
+    <string name="name_required">Escribe un nombre</string>
+    <string name="no_value">—</string>
+    <string name="unknown_account">\?</string>
+    <string name="transfer_route">%1$s → %2$s</string>
+    <string name="field_account">Cuenta</string>
+    <string name="field_category">Categoría</string>
+    <string name="field_date">Fecha</string>
+    <string name="field_name">Nombre</string>
+    <string name="field_amount">Monto en pesos</string>
+    <string name="accounts_missing">Primero crea una cuenta en este espacio.</string>
+    <string name="categories_missing">No hay categorías de este tipo. Créalas en Ajustes.</string>
+
+    <!-- Fechas -->
+    <string name="date_today">Hoy</string>
+    <string name="date_yesterday">Ayer</string>
+    <string name="due_past">Venció el %1$s</string>
+    <string name="due_today">Vence hoy</string>
+    <string name="due_tomorrow">Vence mañana</string>
+    <string name="due_on">Vence el %1$s</string>
+
+    <!-- Errores de importe -->
+    <string name="amount_error_empty">Escribe un monto</string>
+    <string name="amount_error_invalid">Monto no válido. Ejemplo: 1,500.50</string>
+    <string name="amount_error_zero">El monto debe ser mayor que cero</string>
+    <string name="amount_error_negative">El monto no puede ser negativo</string>
+    <string name="amount_placeholder">0.00</string>
+
+    <!-- Tipos de cuenta -->
+    <string name="account_bank">Banco</string>
+    <string name="account_cash">Efectivo</string>
+    <string name="account_investment">Inversión</string>
+    <string name="account_credit_card">Tarjeta de crédito</string>
+    <string name="account_loan">Préstamo</string>
+    <string name="account_debit">Débito (Banco)</string>
+    <string name="account_card_unclassified">Tarjeta (sin clasificar)</string>
+    <string name="account_credit_unclassified">Crédito (sin clasificar)</string>
+    <string name="account_other">Otra</string>
+
+    <!-- Plataformas -->
+    <string name="platform_mercado_libre">Mercado Libre</string>
+    <string name="platform_amazon">Amazon</string>
+    <string name="platform_aliexpress">AliExpress</string>
+    <string name="platform_tiktok_shop">TikTok Shop</string>
+    <string name="platform_other">Otra</string>
+
+    <!-- Frecuencias -->
+    <string name="recurrence_once">Única</string>
+    <string name="recurrence_weekly">Semanal</string>
+    <string name="recurrence_biweekly">Quincenal</string>
+    <string name="recurrence_monthly">Mensual</string>
+    <string name="recurrence_yearly">Anual</string>
+
+    <!-- Inicio -->
+    <string name="home_empty_title">Todavía no hay cuentas aquí</string>
+    <string name="home_empty_body">Crea tu primera cuenta para saber cuánto puedes gastar.</string>
+    <string name="home_available">Puedes gastar</string>
+    <string name="home_in_accounts">En tus cuentas</string>
+    <string name="home_committed">Por pagar este mes</string>
+    <string name="home_card_debt">Deuda de tarjeta</string>
+    <string name="home_upcoming">Próximos pagos</string>
+    <string name="home_upcoming_all">Ver todos</string>
+    <string name="home_upcoming_empty">Sin pagos pendientes este mes</string>
+    <string name="home_upcoming_summary">%1$d de %2$d · %3$s</string>
+    <string name="home_upcoming_not_subtracted">Incluye %1$s que no se resta en «Por pagar»: tarjeta o cuentas fuera de lo que puedes gastar.</string>
+    <string name="home_accounts_all">Ver todas</string>
+    <string name="home_accounts_count">Ver las %1$d</string>
+
+    <!-- Cuentas -->
+    <string name="account_add">Agregar cuenta</string>
+    <string name="accounts_empty">No tienes cuentas todavía. Toca el botón + para crear la primera.</string>
+    <string name="accounts_net_worth">Lo que tienes en total</string>
+    <string name="accounts_group_liquid">En tus cuentas</string>
+    <string name="accounts_group_investment">Inversión</string>
+    <string name="accounts_group_credit">Lo que debes</string>
+    <string name="account_edit">Editar cuenta</string>
+    <string name="account_new">Nueva cuenta</string>
+    <string name="account_save">Guardar cuenta</string>
+    <string name="account_balance">Saldo</string>
+    <string name="account_debt">Deuda</string>
+    <string name="account_in_favor">A favor</string>
+    <string name="account_no_debt">Sin deuda</string>
+    <string name="account_debt_amount">Deuda %1$s</string>
+    <string name="account_in_favor_amount">A favor %1$s</string>
+    <string name="account_yield">%1$s anual</string>
+    <string name="account_monthly_yield">Te genera ≈ %1$s al mes</string>
+    <string name="account_balance_history">Evolución del saldo</string>
+    <string name="account_ledger">Historial</string>
+    <string name="account_ledger_empty">Esta cuenta aún no tiene movimientos.</string>
+    <string name="account_field_opening_balance">Saldo inicial en pesos</string>
+    <string name="account_field_balance">Saldo en pesos</string>
+    <string name="account_field_opening_debt">Deuda actual en pesos</string>
+    <string name="account_field_debt">Deuda en pesos</string>
+    <string name="account_field_name">Nombre de la cuenta</string>
+    <string name="account_field_type">Tipo de cuenta</string>
+    <string name="account_field_rate">Tasa anual (%)</string>
+    <string name="account_card_note">Todo lo que debas se descuenta de lo que puedes gastar.</string>
+    <string name="account_loan_note">No se resta completo de lo que puedes gastar: solo sus pagos del mes que tengas en Pagos.</string>
+    <string name="account_type_pending">Esta cuenta tiene un tipo anterior. Elige cuál es para poder guardar.</string>
+    <string name="account_include_available">Incluir en lo que puedo gastar</string>
+    <string name="account_inside_available">Incluida en lo que puedes gastar</string>
+    <string name="account_outside_available">Fuera de lo que puedes gastar</string>
+    <string name="account_adjustment_note">Se registrará una corrección de %1$s en el historial.</string>
+    <string name="account_generates_yield">Genera rendimiento</string>
+    <string name="account_rate_missing">Sin una tasa mayor que cero no se calcula cuánto te genera.</string>
+    <string name="account_archive">Archivar cuenta</string>
+    <string name="account_archive_title">¿Archivar «%1$s»?</string>
+    <string name="account_archive_body">Dejará de aparecer en tus cuentas y su saldo actual (%1$s) ya no contará en lo que tienes en total. Sus movimientos se conservan. Por ahora no se puede desarchivar desde la app.</string>
+
+    <!-- Clasificar cuentas anteriores -->
+    <string name="classify_title">Clasifica tus cuentas</string>
+    <string name="classify_body">Las tarjetas de crédito y los préstamos ahora se cuentan distinto. Elige qué es cada una para que «Puedes gastar» sea correcto.</string>
+    <string name="classify_account">%1$s · %2$s</string>
+    <string name="classify_becomes_debt">Se leerá como una deuda de %1$s. La corrección queda en su historial.</string>
+    <string name="classify_save">Guardar</string>
+    <string name="classify_later">Ahora no</string>
+
+    <!-- Pagar tarjeta -->
+    <string name="card_pay">Pagar tarjeta</string>
+    <string name="card_pay_source">Desde</string>
+    <string name="card_pay_no_source">Necesitas otra cuenta desde la cual pagar.</string>
+    <string name="card_pay_note">Se registra como movimiento entre cuentas hacia %1$s. No cuenta como gasto.</string>
+    <string name="card_pay_confirm">Registrar pago</string>
+
+    <!-- Movimientos -->
+    <string name="movement_add">Agregar movimiento</string>
+    <string name="movement_new">Nuevo movimiento</string>
+    <string name="movement_edit">Editar movimiento</string>
+    <string name="movement_save">Guardar movimiento</string>
+    <string name="movements_empty">No tienes movimientos todavía. Toca el botón + para registrar el primero.</string>
+    <string name="movements_search">Buscar nota, categoría, cuenta o monto</string>
+    <string name="movements_no_matches">Ningún movimiento coincide con lo que buscas.</string>
+    <string name="movements_clear_filters">Quitar filtros</string>
+    <string name="filter_month">Mes</string>
+    <string name="filter_any">Todo</string>
+    <string name="filter_no_category">Gastos sin categoría</string>
+    <string name="movement_field_source">Desde</string>
+    <string name="movement_field_destination">Hacia</string>
+    <string name="movement_destination_missing">Necesitas otra cuenta para mover dinero entre ellas.</string>
+    <string name="movement_field_note">¿En qué? (opcional)</string>
+    <string name="movement_field_note_example">Ej. tacos con Ana</string>
+    <string name="movement_category_new">+ Nueva</string>
+    <string name="movement_categories_missing">Todavía no hay categorías de este tipo.</string>
+    <string name="movement_detail_product">Producto: %1$s</string>
+    <string name="movement_detail_platform">Plataforma: %1$s</string>
+    <string name="movement_delete">Eliminar movimiento</string>
+    <string name="movement_delete_title">¿Eliminar movimiento?</string>
+    <string name="movement_delete_body">Esto también revierte el efecto en el saldo de la cuenta.</string>
+    <string name="movement_delete_payment_body">Se revierte el efecto en el saldo y el pago del %1$s volverá a quedar pendiente.</string>
+    <string name="movement_delete_income_body">Se revierte el efecto en el saldo y el ingreso del %1$s volverá a quedar por recibir.</string>
+
+    <!-- Pagos -->
+    <string name="plan_add">Agregar pago</string>
+    <string name="plan_new">Nuevo pago</string>
+    <string name="plan_new_income">Nuevo ingreso por recibir</string>
+    <string name="plan_edit">Editar pago</string>
+    <string name="plan_edit_income">Editar ingreso por recibir</string>
+    <string name="plan_save">Guardar</string>
+    <string name="plans_group_week">Próximos 7 días</string>
+    <string name="plans_group_later">Más adelante</string>
+    <string name="plans_group_overdue">Vencidos</string>
+    <string name="plans_group_finished">Terminados</string>
+    <string name="plans_group_finished_count">Terminados · %1$d</string>
+    <string name="plans_empty">No tienes pagos todavía. Toca el botón + para programar un pago o algo por recibir.</string>
+    <string name="plan_last_due">Último vencimiento: %1$s</string>
+    <string name="plan_account_archived">La cuenta está archivada: elige otra al pagar o edita el pago.</string>
+    <string name="plan_mark_paid">Marcar como pagado</string>
+    <string name="plan_mark_received">Marcar como recibido</string>
+    <string name="plan_mark_paid_title">¿Marcar como pagado?</string>
+    <string name="plan_mark_received_title">¿Marcar como recibido?</string>
+    <string name="plan_mark_action">%1$s: %2$s</string>
+    <string name="plan_pay_body">%1$s, con vencimiento el %2$s. Se registrará un gasto con fecha de hoy.</string>
+    <string name="plan_receive_body">%1$s, con vencimiento el %2$s. Se registrará un ingreso con fecha de hoy.</string>
+    <string name="plan_pay_only_this">El monto y la cuenta que cambies aquí valen solo para esta vez.</string>
+    <string name="plan_paid_notice">Pagado: %1$s</string>
+    <string name="plan_received_notice">Recibido: %1$s</string>
+    <string name="plan_pay_card_body">%1$s, con vencimiento el %2$s. Se registrará un movimiento entre cuentas con fecha de hoy hacia %3$s. No cuenta como gasto.</string>
+    <string name="plan_field_card">Tarjeta a pagar</string>
+    <string name="plan_cards_missing">Primero crea una cuenta de tipo Tarjeta de crédito en este espacio.</string>
+    <string name="plan_message_already_paid">Ese vencimiento ya estaba pagado. No se creó otro movimiento.</string>
+    <string name="plan_message_account_archived">La cuenta está archivada. Edita el pago y elige otra.</string>
+    <string name="plan_message_unavailable">Ese pago ya no está activo.</string>
+    <string name="plan_field_name">Nombre (ej. Renta)</string>
+    <string name="plan_field_recurrence">Frecuencia</string>
+    <string name="plan_field_due_once">Fecha de vencimiento</string>
+    <string name="plan_field_due_next">Próximo vencimiento</string>
+    <string name="plan_field_end">Termina el</string>
+    <string name="plan_end_add">Agregar fecha de fin</string>
+    <string name="plan_end_remove">Quitar fecha de fin</string>
+    <string name="plan_end_error">La fecha de fin no puede ser anterior al vencimiento.</string>
+    <string name="plan_delete">Eliminar pago</string>
+    <string name="plan_delete_title">¿Eliminar pago?</string>
+    <string name="plan_delete_body">Los movimientos que ya registraste con él se conservan.</string>
+
+    <!-- Análisis -->
+    <string name="analysis_month_previous">Mes anterior</string>
+    <string name="analysis_month_next">Mes siguiente</string>
+    <string name="analysis_net_current">Te queda</string>
+    <string name="analysis_net_past">Te quedó</string>
+    <string name="analysis_month_description">%1$s: ingresos %2$s, gastos %3$s</string>
+    <string name="analysis_categories">Gastos por categoría</string>
+    <string name="analysis_category_open">Ver movimientos</string>
+    <string name="analysis_categories_empty">No hay gastos en este mes.</string>
+
+    <!-- Salud financiera -->
+    <string name="health_title">Salud financiera</string>
+    <string name="health_not_enough">Aún sin datos</string>
+    <string name="health_show_detail">Ver detalle</string>
+    <string name="health_hide_detail">Ocultar detalle</string>
+    <string name="health_state_good">Vas bien</string>
+    <string name="health_state_fair">Puedes mejorar</string>
+    <string name="health_state_poor">Necesita atención</string>
+    <plurals name="health_months">
+        <item quantity="one">Promedio de %1$d mes completo</item>
+        <item quantity="many">Promedio de %1$d meses completos</item>
+        <item quantity="other">Promedio de %1$d meses completos</item>
+    </plurals>
+    <string name="health_savings">Lo que ahorras</string>
+    <string name="health_emergency">Tu colchón</string>
+    <string name="health_savings_help">De cada $100 que ganas</string>
+    <string name="health_emergency_help">Meses que podrías cubrir</string>
+    <string name="health_fixed_help">Parte de tu ingreso</string>
+    <string name="health_debt_help">Comparada con tu ingreso mensual</string>
+    <string name="health_emergency_value">%1$s meses</string>
+    <string name="health_fixed">Pagos fijos</string>
+    <string name="health_debt">Tu deuda</string>
+    <string name="health_target_min">Meta: %1$s o más</string>
+    <string name="health_target_max">Meta: hasta %1$s</string>
+    <string name="health_no_data">Sin datos</string>
+    <string name="health_tip_no_data">Falta al menos un mes completo con ingresos. Este mes llevas %1$s de ingresos y %2$s de gastos.</string>
+    <string name="health_tip_overspending">En promedio gastas %1$s al mes más de lo que ingresas.</string>
+    <string name="health_tip_savings">Ahorras el %1$s de tu ingreso. Para llegar al %2$s necesitas gastar %3$s menos al mes.</string>
+    <string name="health_tip_emergency">Tu colchón cubre %1$s meses de gasto. Te faltan %2$s para cubrir %3$d.</string>
+    <string name="health_tip_fixed">Tus pagos fijos son el %1$s de tu ingreso (%2$s al mes).</string>
+    <string name="health_tip_no_recurring">No tienes gastos que se repitan en Pagos. Regístralos para saber cuánto se va en pagos fijos.</string>
+    <string name="health_tip_debt">Debes %1$s en crédito, el %2$s de tu ingreso mensual.</string>
+    <string name="health_tip_on_track">Ahorras el %1$s de tu ingreso. Sigue así.</string>
+    <string name="health_action_plans">Ver pagos</string>
+    <string name="health_action_movements">Ver movimientos</string>
+    <string name="health_action_add_movement">Registrar movimiento</string>
+    <string name="health_action_accounts">Ver cuentas</string>
+
+    <!-- Categorías -->
+    <string name="categories_title">Categorías</string>
+    <string name="category_add">Agregar categoría</string>
+    <string name="category_new">Nueva categoría</string>
+    <string name="category_edit">Editar categoría</string>
+    <string name="category_save">Guardar categoría</string>
+    <string name="category_delete">Eliminar categoría</string>
+    <string name="category_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="category_delete_body">Los movimientos y pagos que la usan se conservan, pero quedan sin categoría.</string>
+
+    <!-- Ajustes -->
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_light_detail">Blanco puro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_dark_detail">Negro puro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_system_detail">Como tu teléfono</string>
+    <string name="settings_security">Seguridad</string>
+    <string name="settings_lock">Bloqueo biométrico</string>
+    <string name="settings_lock_detail">Pide huella o rostro al abrir la app o tras 1 minuto fuera</string>
+    <string name="settings_lock_enable_title">Activar bloqueo biométrico</string>
+    <string name="settings_lock_unavailable">Configura una huella o un bloqueo de pantalla en tu teléfono</string>
+    <string name="settings_organization">Organización</string>
+    <string name="settings_categories_detail">Crea, edita o elimina tus categorías</string>
+    <string name="settings_spaces">Múltiples espacios / Mi Negocio</string>
+    <string name="settings_spaces_detail">Separa las cuentas de tu negocio. Al apagarlo no se borra nada.</string>
+    <string name="form_saved_in">Se guarda en %1$s</string>
+    <string name="settings_backup">Respaldo de datos</string>
+    <string name="settings_backup_note">Como todo se guarda solo en tu teléfono, exporta un respaldo de vez en cuando por si cambias de equipo.</string>
+    <string name="settings_export">Exportar respaldo</string>
+    <string name="settings_backup_never">Sin respaldos aún</string>
+    <string name="settings_backup_today">Último respaldo: hoy</string>
+    <plurals name="settings_backup_days">
+        <item quantity="one">Último respaldo: hace %1$d día</item>
+        <item quantity="many">Último respaldo: hace %1$d días</item>
+        <item quantity="other">Último respaldo: hace %1$d días</item>
+    </plurals>
+    <string name="settings_export_done">Respaldo guardado correctamente</string>
+    <string name="settings_export_failed">No se pudo guardar el respaldo</string>
+    <string name="settings_restore">Restaurar desde respaldo</string>
+    <string name="settings_restore_invalid">El archivo no es un respaldo válido. Tus datos no cambiaron.</string>
+    <string name="settings_restore_title">¿Reemplazar todos tus datos?</string>
+    <string name="settings_restore_body">Se borrará lo que tienes ahora y se restaurará el respaldo: %1$d cuentas, %2$d movimientos y %3$d categorías. No se puede deshacer.</string>
+    <string name="settings_restore_done">Datos restaurados correctamente</string>
+    <string name="settings_restore_failed">No se pudo restaurar. Tus datos no cambiaron.</string>
+
+    <!-- Bloqueo -->
+    <string name="lock_message">Desbloquea para ver tus cuentas</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_prompt_title">Desbloquea Finanzapp</string>
+    <string name="lock_not_enrolled">Tu teléfono ya no tiene huella ni bloqueo de pantalla.</string>
+    <string name="lock_disable">Entrar y desactivar el bloqueo</string>
 </resources>

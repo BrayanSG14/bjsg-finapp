@@ -1,114 +1,121 @@
 package com.sowel.misfinanzas
 
+import android.app.UiModeManager
+import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricPrompt
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.WindowCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sowel.misfinanzas.core.AppViewModelProvider
+import com.sowel.misfinanzas.data.repository.ThemeMode
+import com.sowel.misfinanzas.ui.feature.lock.LockScreen
+import com.sowel.misfinanzas.ui.feature.settings.SettingsViewModel
 import com.sowel.misfinanzas.ui.navigation.AppNavigation
-import com.sowel.misfinanzas.ui.theme.AppSurfaceStyle
-import com.sowel.misfinanzas.ui.theme.LocalSurfaceStyle
 import com.sowel.misfinanzas.ui.theme.MisFinanzasTheme
-import com.sowel.misfinanzas.ui.viewmodel.SettingsViewModel
-import com.sowel.misfinanzas.ui.viewmodel.SettingsViewModelFactory
+import com.sowel.misfinanzas.ui.theme.isDark
 
 class MainActivity : FragmentActivity() {
+    private val settingsViewModel: SettingsViewModel by viewModels { AppViewModelProvider.Factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            AppRoot()
+            AppRoot(settingsViewModel)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Antes de dibujar: al volver tarde no debe verse ni un instante lo de antes.
+        settingsViewModel.onAppForegrounded(SystemClock.elapsedRealtime())
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Rotar recrea la Activity, pero no cuenta como salir de la app.
+        if (!isChangingConfigurations) settingsViewModel.onAppBackgrounded(SystemClock.elapsedRealtime())
     }
 }
 
 @Composable
-private fun AppRoot() {
-    val context = LocalContext.current
-    val activity = context as FragmentActivity
-    val app = context.applicationContext as MisFinanzasApplication
-    val settingsViewModel: SettingsViewModel = viewModel(
-        factory = SettingsViewModelFactory(app.container.preferencesRepository)
-    )
+private fun AppRoot(settingsViewModel: SettingsViewModel) {
     val biometricLockEnabled by settingsViewModel.biometricLockEnabled.collectAsStateWithLifecycle()
-    val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
+    val savedThemeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
 
-    var isUnlocked by remember { mutableStateOf(false) }
+    // Sin bloqueo la sesión cuenta como desbloqueada, así activarlo no bloquea de inmediato.
+    LaunchedEffect(biometricLockEnabled) {
+        if (biometricLockEnabled == false) settingsViewModel.unlock()
+    }
+
+    // Conserva la navegación y los resultados pendientes (selector de archivos) al bloquear.
+    val appStateHolder = rememberSaveableStateHolder()
+
+    // Hasta conocer el tema solo se ve el fondo de la ventana.
+    val themeMode = savedThemeMode ?: return
+
+    ApplyWindowTheme(themeMode)
 
     MisFinanzasTheme(themeMode = themeMode) {
-        val surfaceColor = if (LocalSurfaceStyle.current == AppSurfaceStyle.Glass) {
-            Color.Transparent
-        } else {
-            MaterialTheme.colorScheme.background
-        }
-
-        Surface(modifier = Modifier.fillMaxSize(), color = surfaceColor) {
-            if (!biometricLockEnabled || isUnlocked) {
-                AppNavigation()
-            } else {
-                LockScreen(onUnlock = { showBiometricPrompt(activity) { isUnlocked = true } })
+        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            when {
+                // Cargando la preferencia: no se dibuja ningún dato.
+                biometricLockEnabled == null -> Unit
+                biometricLockEnabled == false || settingsViewModel.isUnlocked ->
+                    appStateHolder.SaveableStateProvider("app") { AppNavigation() }
+                else -> LockScreen(
+                    takeAutoPrompt = settingsViewModel::takeAutoPrompt,
+                    onPromptVisibility = settingsViewModel::onPromptVisibility,
+                    onUnlocked = { settingsViewModel.unlock() },
+                    onDisableLock = {
+                        settingsViewModel.setBiometricLockEnabled(false)
+                        settingsViewModel.unlock()
+                    }
+                )
             }
         }
     }
 }
 
+/**
+ * Lleva el tema a lo que Compose no dibuja. El sistema recuerda el modo de la app, así la ventana de
+ * arranque ya sale en blanco o en negro según lo elegido, aunque el teléfono esté en el contrario.
+ */
 @Composable
-private fun LockScreen(onUnlock: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = "Mis Finanzas está bloqueada", style = MaterialTheme.typography.headlineMedium)
-        Button(onClick = onUnlock, modifier = Modifier.padding(top = 16.dp)) {
-            Text("Desbloquear")
+private fun ApplyWindowTheme(themeMode: ThemeMode) {
+    val activity = LocalContext.current as FragmentActivity
+    val dark = themeMode.isDark()
+
+    LaunchedEffect(themeMode) {
+        activity.getSystemService(UiModeManager::class.java).setApplicationNightMode(
+            when (themeMode) {
+                ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+                ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
+                ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
+            }
+        )
+    }
+    LaunchedEffect(dark) {
+        val window = activity.window
+        window.setBackgroundDrawable((if (dark) Color.BLACK else Color.WHITE).toDrawable())
+        window.isNavigationBarContrastEnforced = false
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
         }
     }
 }
-
-private fun showBiometricPrompt(activity: FragmentActivity, onSuccess: () -> Unit) {
-    val executor = ContextCompat.getMainExecutor(activity)
-    val biometricPrompt = BiometricPrompt(
-        activity,
-        executor,
-        object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                super.onAuthenticationSucceeded(result)
-                onSuccess()
-            }
-        }
-    )
-
-    val promptInfo = BiometricPrompt.PromptInfo.Builder()
-        .setTitle("Desbloquea Mis Finanzas")
-        .setAllowedAuthenticators(
-            BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                    BiometricManager.Authenticators.DEVICE_CREDENTIAL
-        )
-        .build()
-
-    biometricPrompt.authenticate(promptInfo)
-}
-

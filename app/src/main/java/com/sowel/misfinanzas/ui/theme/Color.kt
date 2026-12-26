@@ -2,49 +2,28 @@ package com.sowel.misfinanzas.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Fondo — oscuro
-val BackgroundDeep = Color(0xFF0A0E1A)
-val BackgroundElevated = Color(0xFF141928)
+// Tinta y neutros — claro
+internal val InkLight = Color(0xFF0B0B0C)
+internal val InkSecondaryLight = Color(0xFF66666B)
+internal val PaperLight = Color(0xFFFFFFFF)
+internal val Fill1Light = Color(0xFFF7F7F8)
+internal val Fill2Light = Color(0xFFF1F1F3)
+internal val Fill3Light = Color(0xFFE8E8EB)
 
-// Vidrio
-val GlassTint = Color(0xFFFFFFFF)
-val GlassBorder = Color(0x33FFFFFF)
-val GlassSurfaceVariant = Color(0x24FFFFFF)
-val GlassOnSurfaceVariant = Color(0xB3FFFFFF)
-val GlassOutline = Color(0x59FFFFFF)
+// Tinta y neutros — oscuro
+internal val InkDark = Color(0xFFF5F5F7)
+internal val InkSecondaryDark = Color(0xFF98989F)
+internal val PaperDark = Color(0xFF000000)
+internal val Fill1Dark = Color(0xFF0D0D0E)
+internal val Fill2Dark = Color(0xFF161618)
+internal val Fill3Dark = Color(0xFF212124)
 
-// Acento principal
-val AccentPrimary = Color(0xFF6C5CE7)
-val AccentPrimaryVariant = Color(0xFF8B7FF0)
+// Único acento: azul acero. Es el tono que mejor se separa del verde y del rojo, también con daltonismo.
+internal val AccentLight = Color(0xFF1F4E79)
+internal val AccentDark = Color(0xFF9CC0E4)
 
-// Estados financieros — oscuro
-val PositiveGreen = Color(0xFF00D9A3)
-val NegativeRed = Color(0xFFFF6B6B)
-val YieldGold = Color(0xFFFFB800)
-
-// Estados financieros — vidrio (más luminosos sobre foto)
-val PositiveGreenGlass = Color(0xFF4CFFD0)
-val NegativeRedGlass = Color(0xFFFF8A8A)
-val YieldGoldGlass = Color(0xFFFFD166)
-
-// Texto — oscuro
-val TextPrimary = Color(0xFFF5F6FA)
-val TextSecondary = Color(0xFFA0A6B8)
-
-// Fondo — claro
-val BackgroundDeepLight = Color(0xFFEEF0F6)
-val BackgroundElevatedLight = Color(0xFFFFFFFF)
-
-// Estados financieros — claro
-val PositiveGreenLight = Color(0xFF00A67E)
-val NegativeRedLight = Color(0xFFE0463F)
-val YieldGoldLight = Color(0xFFB8860B)
-
-// Texto — claro
-val TextPrimaryLight = Color(0xFF1A1D29)
-val TextSecondaryLight = Color(0xFF6B7280)
-
-// Bordes planos
-val OutlineDark = Color(0x1FFFFFFF)
-val OutlineLight = Color(0x14000000)
-
+// Estados financieros: solo para ingresos, gastos y alertas.
+internal val PositiveLight = Color(0xFF1C7A4C)
+internal val PositiveDark = Color(0xFF6CC398)
+internal val NegativeLight = Color(0xFFB3362B)
+internal val NegativeDark = Color(0xFFE87F74)

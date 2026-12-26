@@ -1,8 +1,8 @@
 package com.sowel.misfinanzas.data.repository
 
-import com.sowel.misfinanzas.data.local.CategoryDao
-import com.sowel.misfinanzas.data.local.CategoryEntity
-import com.sowel.misfinanzas.data.local.CategoryType
+import com.sowel.misfinanzas.data.local.dao.CategoryDao
+import com.sowel.misfinanzas.data.local.entity.CategoryEntity
+import com.sowel.misfinanzas.data.local.entity.CategoryType
 import kotlinx.coroutines.flow.Flow
 
 class CategoryRepository(private val dao: CategoryDao) {

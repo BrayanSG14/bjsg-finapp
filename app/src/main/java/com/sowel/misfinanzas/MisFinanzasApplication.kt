@@ -1,10 +1,10 @@
 package com.sowel.misfinanzas
 
 import android.app.Application
-import com.sowel.misfinanzas.data.local.CategoryEntity
-import com.sowel.misfinanzas.data.local.CategoryType
-import com.sowel.misfinanzas.data.local.WorkspaceEntity
-import com.sowel.misfinanzas.data.local.WorkspaceType
+import com.sowel.misfinanzas.data.local.entity.CategoryEntity
+import com.sowel.misfinanzas.data.local.entity.CategoryType
+import com.sowel.misfinanzas.data.local.entity.WorkspaceEntity
+import com.sowel.misfinanzas.data.local.entity.WorkspaceType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

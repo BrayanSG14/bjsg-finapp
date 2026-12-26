@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.MisFinanzas" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- El fondo de la ventana es lo que se ve al arrancar, antes de Compose. Debe ser igual al del
+         tema: MainActivity le dice al sistema qué modo eligió el usuario para que use el correcto. -->
+    <style name="Theme.MisFinanzas" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>
